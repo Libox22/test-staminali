@@ -1,0 +1,2095 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Consegna gruppo 1 - Studio e Test sulle Cellule Staminali</title>
+
+  <!-- Google Fonts con fallback di sistema -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* =========================================
+       VARIABILI DI DESIGN & RESET
+       ========================================= */
+    :root {
+      --bg-page: #F4F7FA;
+      --bg-card: #FFFFFF;
+      --text-main: #1E293B;
+      --text-muted: #475569;
+      --text-light: #64748B;
+
+      --primary: #0F766E;
+      --primary-hover: #0D9488;
+      --primary-soft: #CCFBF1;
+      --primary-soft-border: #99F6E4;
+
+      --accent: #1E3A5F;
+      --accent-soft: #EFF6FF;
+      --accent-border: #BFDBFE;
+
+      --success: #15803D;
+      --success-bg: #F0FDF4;
+      --success-border: #BBF7D0;
+
+      --danger: #DC2626;
+      --danger-bg: #FEF2F2;
+      --danger-border: #FECACA;
+
+      --warning: #D97706;
+      --warning-bg: #FFFBEB;
+      --warning-border: #FDE68A;
+
+      --border-light: #E2E8F0;
+      --radius-card: 16px;
+      --radius-sm: 10px;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.07);
+      --shadow-lg: 0 16px 40px rgba(15, 23, 42, 0.12);
+
+      --font-ui: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-serif: 'Merriweather', Georgia, 'Times New Roman', serif;
+      --study-font-size: 1.05rem;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-ui);
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* =========================================
+       HEADER & BARRA DI AVANZAMENTO (4 STEP)
+       ========================================= */
+    .app-header {
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border-light);
+      padding: 16px 24px 18px;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+      z-index: 30;
+    }
+
+    .header-inner {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-hover));
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(15, 118, 110, 0.25);
+    }
+
+    .brand-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1.25;
+    }
+
+    .brand-subtitle {
+      font-size: 0.8rem;
+      color: var(--text-light);
+      font-weight: 500;
+    }
+
+    /* Stepper */
+    .stepper {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      position: relative;
+    }
+
+    .step-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 12px;
+      background: #F8FAFC;
+      border: 1px solid var(--border-light);
+      transition: all 0.25s ease;
+    }
+
+    .step-item.active {
+      background: var(--primary-soft);
+      border-color: var(--primary-soft-border);
+    }
+
+    .step-item.completed {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+    }
+
+    .step-circle {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #E2E8F0;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.25s ease;
+    }
+
+    .step-item.active .step-circle {
+      background: var(--primary);
+      color: #FFFFFF;
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.18);
+    }
+
+    .step-item.completed .step-circle {
+      background: var(--success);
+      color: #FFFFFF;
+    }
+
+    .step-label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .step-item.active .step-label {
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .step-item.completed .step-label {
+      color: var(--success);
+    }
+
+    /* =========================================
+       CONTENITORE PRINCIPALE & ANIMAZIONI PAGINE
+       ========================================= */
+    .main-container {
+      width: 100%;
+      max-width: 920px;
+      margin: 28px auto 48px;
+      padding: 0 20px;
+      flex: 1;
+    }
+
+    .page-view {
+      display: none;
+      animation: fadeSlideIn 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .page-view.active {
+      display: block;
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Card generica */
+    .card {
+      background: var(--bg-card);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-md);
+      border: 1px solid rgba(226, 232, 240, 0.8);
+      padding: 36px;
+    }
+
+    .page-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    h1.page-title {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1.25;
+      margin-bottom: 16px;
+      letter-spacing: -0.02em;
+    }
+
+    .lead-text {
+      font-size: 1.05rem;
+      color: var(--text-main);
+      margin-bottom: 22px;
+    }
+
+    /* Riquadri informativi Pagina 1 */
+    .callout {
+      border-radius: 14px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      border: 1px solid transparent;
+    }
+
+    .callout-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .callout ul {
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .callout li {
+      font-size: 0.96rem;
+      line-height: 1.55;
+    }
+
+    .callout p {
+      font-size: 0.96rem;
+      line-height: 1.55;
+      margin-bottom: 8px;
+    }
+
+    .callout p:last-child {
+      margin-bottom: 0;
+    }
+
+    .callout-success {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+      color: #14532D;
+    }
+    .callout-success .callout-title {
+      color: var(--success);
+    }
+
+    .callout-danger {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: #7F1D1D;
+    }
+    .callout-danger .callout-title {
+      color: var(--danger);
+    }
+
+    .callout-info {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: #1E3A5F;
+    }
+    .callout-info .callout-title {
+      color: var(--accent);
+    }
+
+    .middle-note {
+      font-size: 0.98rem;
+      color: var(--text-main);
+      margin: 20px 0;
+      padding-left: 16px;
+      border-left: 4px solid var(--primary);
+      font-weight: 500;
+    }
+
+    /* =========================================
+       PULSANTI
+       ========================================= */
+    .actions-row {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 14px;
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-light);
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 26px;
+      border-radius: 12px;
+      font-family: var(--font-ui);
+      font-size: 0.98rem;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-decoration: none;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #FFFFFF;
+      box-shadow: 0 4px 14px rgba(15, 118, 110, 0.28);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      box-shadow: 0 6px 18px rgba(15, 118, 110, 0.35);
+      transform: translateY(-1px);
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #FFFFFF;
+      box-shadow: 0 4px 14px rgba(30, 58, 95, 0.25);
+    }
+
+    .btn-accent:hover {
+      background: #172E4C;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: #F1F5F9;
+      color: var(--text-main);
+      border: 1px solid var(--border-light);
+    }
+
+    .btn-secondary:hover {
+      background: #E2E8F0;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-muted);
+      padding: 10px 16px;
+      font-size: 0.9rem;
+    }
+
+    .btn-ghost:hover {
+      background: #F1F5F9;
+      color: var(--text-main);
+    }
+
+    /* =========================================
+       PAGINA 2: FORM IDENTIFICAZIONE STUDENTE
+       ========================================= */
+    .form-card {
+      max-width: 540px;
+      margin: 12px auto 0;
+    }
+
+    .form-subtitle {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      margin-bottom: 24px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 7px;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 12px;
+      border: 1.5px solid #CBD5E1;
+      font-family: var(--font-ui);
+      font-size: 1rem;
+      color: var(--text-main);
+      background: #F8FAFC;
+      transition: all 0.2s ease;
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: #FFFFFF;
+      box-shadow: 0 0 0 4px rgba(15, 118, 110, 0.14);
+    }
+
+    .form-input.invalid {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+    }
+
+    .error-msg {
+      display: none;
+      color: var(--danger);
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-top: 6px;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .error-msg.visible {
+      display: flex;
+    }
+
+    .timer-notice-box {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: var(--warning-bg);
+      border: 1px solid var(--warning-border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 0.9rem;
+      color: #92400E;
+      margin-top: 8px;
+    }
+
+    /* =========================================
+       PAGINA 3: TESTO DI STUDIO & BARRA STICKY
+       ========================================= */
+    .study-sticky-bar {
+      position: sticky;
+      top: 0;
+      z-index: 25;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border-light);
+      border-radius: 14px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
+      margin-bottom: 22px;
+      overflow: hidden;
+    }
+
+    .study-bar-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 20px;
+      flex-wrap: wrap;
+    }
+
+    .student-chip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: #F1F5F9;
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    .timer-block {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .timer-display {
+      font-variant-numeric: tabular-nums;
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 4px 14px;
+      border-radius: 10px;
+      letter-spacing: 0.04em;
+      transition: all 0.3s ease;
+    }
+
+    .timer-display.warning {
+      color: var(--warning);
+      background: var(--warning-bg);
+    }
+
+    .timer-display.danger {
+      color: var(--danger);
+      background: var(--danger-bg);
+      animation: pulseTimer 1s infinite ease-in-out;
+    }
+
+    @keyframes pulseTimer {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+    }
+
+    .timer-hint {
+      font-size: 0.78rem;
+      color: var(--text-light);
+      font-weight: 500;
+      max-width: 190px;
+      line-height: 1.3;
+    }
+
+    .timer-hint.warning {
+      color: var(--warning);
+      font-weight: 700;
+    }
+
+    .timer-hint.danger {
+      color: var(--danger);
+      font-weight: 700;
+    }
+
+    .font-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .font-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      border: 1px solid var(--border-light);
+      background: #FFFFFF;
+      color: var(--accent);
+      font-family: var(--font-ui);
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .font-btn:hover {
+      background: var(--primary-soft);
+      border-color: var(--primary-soft-border);
+      color: var(--primary);
+    }
+
+    .timer-progress-track {
+      width: 100%;
+      height: 5px;
+      background: #E2E8F0;
+    }
+
+    .timer-progress-fill {
+      height: 100%;
+      width: 100%;
+      background: var(--primary);
+      transition: width 1s linear, background-color 0.3s ease;
+    }
+
+    .timer-progress-fill.warning {
+      background: var(--warning);
+    }
+
+    .timer-progress-fill.danger {
+      background: var(--danger);
+    }
+
+    /* Area lettura */
+    .reading-card {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .article-content {
+      font-family: var(--font-serif);
+      font-size: var(--study-font-size);
+      line-height: 1.85;
+      color: #1E293B;
+      transition: font-size 0.2s ease;
+    }
+
+    .article-title {
+      font-family: var(--font-ui);
+      font-size: 1.85rem;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1.25;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 2px solid var(--primary-soft);
+    }
+
+    .article-content p {
+      margin-bottom: 1.25em;
+    }
+
+    .article-content ul {
+      margin: 0.75em 0 1.35em 1.5em;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7em;
+    }
+
+    .article-content li {
+      padding-left: 6px;
+    }
+
+    .article-source {
+      margin-top: 28px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-light);
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 0.88rem;
+      color: var(--text-light);
+    }
+
+    /* =========================================
+       PAGINA 4: TEST A RISPOSTA MULTIPLA
+       ========================================= */
+    .quiz-sticky-header {
+      position: sticky;
+      top: 0;
+      z-index: 25;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border-light);
+      border-radius: 14px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
+      padding: 16px 22px;
+      margin-bottom: 24px;
+    }
+
+    .quiz-header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .quiz-title-group h2 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .quiz-title-group p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .quiz-progress-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .quiz-progress-bar {
+      flex: 1;
+      height: 8px;
+      background: #E2E8F0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .quiz-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--primary-hover));
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .quiz-counter {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    .questions-list {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .question-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-card);
+      border: 1px solid var(--border-light);
+      box-shadow: var(--shadow-sm);
+      padding: 24px 26px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .question-card.answered {
+      border-color: var(--primary-soft-border);
+    }
+
+    .question-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .q-badge {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-size: 0.9rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .question-card.answered .q-badge {
+      background: var(--primary);
+    }
+
+    .q-text {
+      font-size: 1.04rem;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.45;
+    }
+
+    .options-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 13px 16px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border-light);
+      background: #F8FAFC;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      position: relative;
+    }
+
+    .option-label:hover {
+      border-color: #94A3B8;
+      background: #FFFFFF;
+    }
+
+    .option-label input[type="radio"] {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .option-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1.5px solid #CBD5E1;
+      background: #FFFFFF;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.18s ease;
+    }
+
+    .option-text {
+      font-size: 0.96rem;
+      color: var(--text-main);
+      line-height: 1.48;
+      padding-top: 2px;
+    }
+
+    .option-label.selected {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
+    }
+
+    .option-label.selected .option-letter {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .option-label.selected .option-text {
+      color: #0F4C46;
+      font-weight: 600;
+    }
+
+    .quiz-footer-card {
+      margin-top: 26px;
+      background: var(--bg-card);
+      border-radius: var(--radius-card);
+      border: 1px solid var(--border-light);
+      padding: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* =========================================
+       SCHERMATA FINALE DI RIEPILOGO
+       ========================================= */
+    .result-card {
+      max-width: 640px;
+      margin: 12px auto 0;
+      text-align: center;
+    }
+
+    .result-icon-circle {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: var(--success-bg);
+      color: var(--success);
+      border: 2px solid var(--success-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 18px;
+    }
+
+    .result-student {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 24px;
+    }
+
+    .scores-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .score-box {
+      border-radius: 14px;
+      padding: 22px 16px;
+      border: 1px solid transparent;
+    }
+
+    .score-box.correct {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--success);
+    }
+
+    .score-box.wrong {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: var(--danger);
+    }
+
+    .score-number {
+      font-size: 2.5rem;
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 4px;
+    }
+
+    .score-label {
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    .score-sub {
+      font-size: 0.8rem;
+      margin-top: 4px;
+      opacity: 0.85;
+    }
+
+    .download-confirm {
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+      border-radius: 12px;
+      padding: 14px 18px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .result-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* =========================================
+       MODALI
+       ========================================= */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-box {
+      background: var(--bg-card);
+      border-radius: 18px;
+      max-width: 460px;
+      width: 100%;
+      padding: 28px;
+      box-shadow: var(--shadow-lg);
+      text-align: center;
+      animation: scaleIn 0.22s ease;
+    }
+
+    @keyframes scaleIn {
+      from { transform: scale(0.94); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .modal-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: var(--warning-bg);
+      color: var(--warning);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 14px;
+    }
+
+    .modal-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .modal-text {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin-bottom: 22px;
+      line-height: 1.55;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* =========================================
+       RESPONSIVE
+       ========================================= */
+    @media (max-width: 720px) {
+      .app-header {
+        padding: 12px 14px 14px;
+      }
+
+      .stepper {
+        gap: 6px;
+      }
+
+      .step-item {
+        flex-direction: column;
+        gap: 4px;
+        padding: 8px 4px;
+        text-align: center;
+      }
+
+      .step-label {
+        font-size: 0.7rem;
+        white-space: normal;
+        line-height: 1.15;
+      }
+
+      .main-container {
+        margin: 18px auto 36px;
+        padding: 0 12px;
+      }
+
+      .card {
+        padding: 22px 18px;
+      }
+
+      h1.page-title {
+        font-size: 1.4rem;
+      }
+
+      .article-title {
+        font-size: 1.45rem;
+      }
+
+      .study-bar-content {
+        padding: 10px 14px;
+        justify-content: center;
+      }
+
+      .timer-hint {
+        display: none;
+      }
+
+      .question-card {
+        padding: 18px 16px;
+      }
+
+      .scores-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .actions-row {
+        justify-content: stretch;
+      }
+
+      .actions-row .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================
+       HEADER CON BARRA DI AVANZAMENTO A 4 STEP
+       ========================================= -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand-row">
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">
+            <!-- Icona SVG biologica/cellulare -->
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9" opacity="0.9"></circle>
+              <circle cx="12" cy="12" r="4"></circle>
+              <circle cx="12" cy="12" r="1.2" fill="currentColor"></circle>
+              <path d="M12 3v2M12 19v2M3 12h2M19 12h2" opacity="0.7"></path>
+            </svg>
+          </div>
+          <div>
+            <div class="brand-title">Biologia &bull; Attività di Studio e Verifica</div>
+            <div class="brand-subtitle">Le cellule staminali possono salvarci la vita</div>
+          </div>
+        </div>
+      </div>
+
+      <nav class="stepper" aria-label="Avanzamento della prova">
+        <div class="step-item active" id="step-indicator-1">
+          <div class="step-circle" id="step-circle-1">1</div>
+          <span class="step-label">Consegna</span>
+        </div>
+        <div class="step-item" id="step-indicator-2">
+          <div class="step-circle" id="step-circle-2">2</div>
+          <span class="step-label">Dati Studente</span>
+        </div>
+        <div class="step-item" id="step-indicator-3">
+          <div class="step-circle" id="step-circle-3">3</div>
+          <span class="step-label">Studio (30 min)</span>
+        </div>
+        <div class="step-item" id="step-indicator-4">
+          <div class="step-circle" id="step-circle-4">4</div>
+          <span class="step-label">Test</span>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-container">
+
+    <!-- =========================================
+         PAGINA 1: CONSEGNA
+         ========================================= -->
+    <section id="page-1" class="page-view active" aria-labelledby="title-page-1">
+      <div class="card">
+        <span class="page-badge">Fase 1 &bull; Istruzioni</span>
+        <h1 class="page-title" id="title-page-1">Consegna gruppo 1 - Studio del testo con supporto dell'IA</h1>
+
+        <p class="lead-text">
+          Leggi attentamente il testo che ti è stato fornito. Avrai a disposizione 30 minuti per studiarlo e comprenderne i contenuti.
+        </p>
+
+        <!-- Riquadro verde -->
+        <div class="callout callout-success">
+          <div class="callout-title">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+              <polyline points="22 4 12 14.01 9 11.01"></polyline>
+            </svg>
+            Cosa puoi fare con l'IA durante lo studio
+          </div>
+          <p>Durante questa fase potrai utilizzare l'intelligenza artificiale come supporto allo studio, rispettando le seguenti indicazioni:</p>
+          <ul>
+            <li>Potrai chiedere all'IA di chiarire concetti, termini o passaggi del testo che non ti risultano comprensibili.</li>
+            <li>Potrai chiedere spiegazioni e approfondimenti sugli argomenti trattati.</li>
+            <li>Potrai utilizzare tecniche di active recall, ad esempio chiedendo all'IA di generare domande, quiz o esercizi per verificare la tua preparazione.</li>
+          </ul>
+        </div>
+
+        <!-- Riquadro rosso -->
+        <div class="callout callout-danger">
+          <div class="callout-title">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="4.93" y1="4.93" x2="19.07" y2="19.07"></line>
+            </svg>
+            Cosa NON puoi fare
+          </div>
+          <ul>
+            <li>NON potrai invece chiedere all'intelligenza artificiale di riassumere, sintetizzare o rielaborare il testo, né utilizzare riassunti generati dall'IA come materiale di studio alternativo.</li>
+          </ul>
+        </div>
+
+        <p class="middle-note">
+          Dovrai quindi studiare direttamente dal testo originale, utilizzando l'intelligenza artificiale esclusivamente come strumento di supporto alla comprensione e al ripasso.
+        </p>
+
+        <!-- Riquadro blu/ardesia -->
+        <div class="callout callout-info">
+          <div class="callout-title">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" y1="13" x2="8" y2="13"></line>
+              <line x1="16" y1="17" x2="8" y2="17"></line>
+            </svg>
+            Svolgimento del test finale
+          </div>
+          <ul>
+            <li>Al termine dei 30 minuti di studio, dovrai rispondere a un breve test a risposta multipla basato sui contenuti del testo.</li>
+            <li>Durante lo svolgimento del test NON potrai consultare il testo, utilizzare l'intelligenza artificiale o altri strumenti di supporto.</li>
+            <li>Rispondi autonomamente alle domande sulla base di quanto hai appreso durante la fase di studio.</li>
+          </ul>
+        </div>
+
+        <div class="actions-row">
+          <button type="button" class="btn btn-primary" id="btn-to-page-2">
+            Continua &rarr;
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================
+         PAGINA 2: FORM NOME E COGNOME
+         ========================================= -->
+    <section id="page-2" class="page-view" aria-labelledby="title-page-2">
+      <div class="card form-card">
+        <span class="page-badge">Fase 2 &bull; Registrazione</span>
+        <h1 class="page-title" id="title-page-2">Identificazione Studente</h1>
+        <p class="form-subtitle">Inserisci i tuoi dati prima di avviare la sessione di studio da 30 minuti.</p>
+
+        <form id="student-form" novalidate>
+          <div class="form-group">
+            <label for="input-nome" class="form-label">Nome *</label>
+            <input type="text" id="input-nome" class="form-input" placeholder="Es. Mario" autocomplete="given-name" required>
+            <div class="error-msg" id="error-nome">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+              Inserisci il tuo nome per continuare.
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="input-cognome" class="form-label">Cognome *</label>
+            <input type="text" id="input-cognome" class="form-input" placeholder="Es. Rossi" autocomplete="family-name" required>
+            <div class="error-msg" id="error-cognome">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+              Inserisci il tuo cognome per continuare.
+            </div>
+          </div>
+
+          <div class="timer-notice-box">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="flex-shrink:0; margin-top:2px;"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+            <span>Cliccando su <strong>Continua</strong> si avvierà automaticamente il timer di 30 minuti per lo studio del testo.</span>
+          </div>
+
+          <div class="actions-row">
+            <button type="submit" class="btn btn-primary" id="btn-to-page-3">
+              Continua &rarr;
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- =========================================
+         PAGINA 3: TESTO DI STUDIO CON TIMER
+         ========================================= -->
+    <section id="page-3" class="page-view" aria-labelledby="title-study-text">
+      <!-- Barra sticky con timer e controlli -->
+      <div class="study-sticky-bar">
+        <div class="study-bar-content">
+          <div class="student-chip">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+            <span id="study-student-name">Studente</span>
+          </div>
+
+          <div class="timer-block">
+            <div class="timer-display" id="timer-display" role="timer" aria-live="off">30:00</div>
+            <div class="timer-hint" id="timer-hint">Al termine dei 30 minuti si passerà automaticamente al test.</div>
+          </div>
+
+          <div class="font-controls" aria-label="Dimensione carattere">
+            <button type="button" class="font-btn" id="btn-font-dec" title="Riduci testo">A-</button>
+            <button type="button" class="font-btn" id="btn-font-inc" title="Ingrandisci testo">A+</button>
+          </div>
+        </div>
+        <div class="timer-progress-track">
+          <div class="timer-progress-fill" id="timer-progress-fill"></div>
+        </div>
+      </div>
+
+      <!-- Area lettura -->
+      <article class="card reading-card">
+        <h1 class="article-title" id="title-study-text">Le cellule staminali possono salvarci la vita</h1>
+
+        <div class="article-content" id="article-content">
+          <p>
+            Le cellule staminali sono cellule non specializzate in grado di dare origine a cellule mature di tessuti diversi; queste cellule potrebbero essere usate per curare numerose malattie causate dall'alterazione delle normali funzioni cellulari o dalla distruzione di tessuti dell'organismo.
+          </p>
+
+          <p>
+            Il nostro organismo è costituito da tantissimi tipi di cellule diverse che sono di primaria importanza affinché il cuore batta, il cervello pensi, la pelle si rigeneri, i reni depurino il sangue, eccetera. Le cellule staminali sono alla base di tutte le tipologie cellulari poiché, quando si dividono, possono creare altre cellule staminali oppure altri tipi di cellule. Dagli studi effettuati in questo settore è emerso che non esiste una sola cellula staminale, ma ce ne sono molti tipi, in grado di dare vita all'ampio ventaglio di cellule presenti nel nostro organismo. Le staminali della pelle, per esempio, possono dare origine ad altre staminali oppure a cellule specializzate come quelle che producono la melanina, il pigmento che ci protegge dai raggi UV del Sole.
+          </p>
+
+          <p>
+            Capire come una cellula staminale «decida» o meno di dividersi o differenziarsi non è semplice, perché alla cellula giungono molti segnali di natura diversa che vengono interpretati e messi in pratica a seconda della loro intensità.
+          </p>
+
+          <p style="margin-bottom: 0.4em;">
+            In base allo stadio di sviluppo e della potenzialità di differenziazione, le cellule staminali si dividono in:
+          </p>
+          <ul>
+            <li>cellule staminali embrionali, presenti nei primi giorni della vita dell'embrione, che con il susseguirsi delle duplicazioni perdono la loro capacità di differenziarsi; esse si distinguono in totipotenti, in grado di generare qualsiasi tipo di cellula matura o di tessuto, e pluripotenti capaci di produrre molti tipi di cellule ma non le cellule staminali embrionali;</li>
+            <li>cellule staminali adulte, che possono a loro volta essere multipotenti, in grado di dare origine a cellule mature di specifici tessuti, o unipotenti, che possono dare luogo a un solo tipo di cellule.</li>
+          </ul>
+
+          <p>
+            Le cellule staminali embrionali possono essere raccolte da una cellula uovo fecondata in vitro oppure dagli embrioni in sovrannumero provenienti da trattamenti di fertilità, mentre quelle adulte possono essere prelevate dal sangue del cordone ombelicale e della placenta, oppure dal midollo osseo.
+          </p>
+
+          <p>
+            Le terapie che prevedono l'uso di cellule staminali nella cura di diverse patologie sono in sperimentazione già da alcuni anni. Tali cellule sono applicate per rigenerare e reintegrare il midollo osseo e il sistema immunitario eventualmente danneggiati da chemioterapia e/o radioterapia; oppure per la terapia dopo un infarto, durante il quale accade che sul cuore danneggiato si formino delle cicatrici che impediscono una corretta contrazione compromettendo la funzionalità stessa del cuore. Ma se si riuscisse a riparare il muscolo cardiaco attraverso il «rinnovamento» delle cellule staminali del cuore, questa condizione potrebbe migliorare o addirittura essere evitata.
+          </p>
+
+          <p>
+            Gli attuali studi di terapie a base di cellule staminali sono dunque volti a selezionare e indirizzare queste cellule nella formazione di diversi tipi di tessuto, mantenendo un'alta capacità di replicazione. Queste, però, non devono presentare alcun segno di invecchiamento cromosomico e alcun danno genetico che comporterebbe il rischio di sviluppare tumori. Sembra che le cellule del sangue cordonale possano soddisfare in modo ideale queste condizioni e dunque rappresentano una potenziale fonte di staminali che potrebbero essere impiegate nella cura di danni cerebrali, malattie autoimmuni (come il diabete di tipo 1), lesioni del midollo spinale e patologie cardiache o vascolari.
+          </p>
+        </div>
+
+        <p class="article-source">
+          Fonte: Curtis, Barnes, Schnek, Flores, Introduzione alla biologia.azzurro, Zanichelli, 2015, p. 260.
+        </p>
+
+        <div class="actions-row">
+          <button type="button" class="btn btn-primary" id="btn-request-test">
+            Continua &rarr;
+          </button>
+        </div>
+      </article>
+    </section>
+
+    <!-- =========================================
+         PAGINA 4: TEST A RISPOSTA MULTIPLA
+         ========================================= -->
+    <section id="page-4" class="page-view" aria-labelledby="title-quiz">
+      <div class="quiz-sticky-header">
+        <div class="quiz-header-top">
+          <div class="quiz-title-group">
+            <h2 id="title-quiz">Test di verifica</h2>
+            <p>10 domande a risposta multipla. Una sola risposta corretta per domanda.</p>
+          </div>
+          <div class="student-chip">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+            <span id="quiz-student-name">Studente</span>
+          </div>
+        </div>
+        <div class="quiz-progress-row">
+          <div class="quiz-progress-bar">
+            <div class="quiz-progress-fill" id="quiz-progress-fill"></div>
+          </div>
+          <div class="quiz-counter" id="quiz-counter">Domande risposte: 0 / 10</div>
+        </div>
+      </div>
+
+      <div class="questions-list" id="questions-container">
+        <!-- Generato dinamicamente da JavaScript -->
+      </div>
+
+      <div class="quiz-footer-card">
+        <div style="font-size: 0.92rem; color: var(--text-muted);">
+          Controlla le tue risposte prima di terminare. Il file dei risultati verrà scaricato automaticamente.
+        </div>
+        <button type="button" class="btn btn-accent" id="btn-finish-quiz">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          Termina e scarica risultati
+        </button>
+      </div>
+    </section>
+
+    <!-- =========================================
+         SCHERMATA FINALE: CONFERMA E RISULTATI
+         ========================================= -->
+    <section id="page-result" class="page-view" aria-labelledby="title-result">
+      <div class="card result-card">
+        <div class="result-icon-circle" aria-hidden="true">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+        </div>
+
+        <h1 class="page-title" id="title-result" style="margin-bottom: 6px;">Test completato!</h1>
+        <div class="result-student" id="result-student-name">Mario Rossi</div>
+
+        <div class="scores-grid">
+          <div class="score-box correct">
+            <div class="score-number" id="result-correct">0</div>
+            <div class="score-label">Domande corrette</div>
+            <div class="score-sub">su 10 totali</div>
+          </div>
+          <div class="score-box wrong">
+            <div class="score-number" id="result-wrong">0</div>
+            <div class="score-label">Domande sbagliate</div>
+            <div class="score-sub" id="result-unanswered-note">&nbsp;</div>
+          </div>
+        </div>
+
+        <div class="download-confirm">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="flex-shrink:0;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><polyline points="9 15 11 17 15 13"></polyline></svg>
+          <span>Il file <strong id="result-filename">risultati.txt</strong> è stato scaricato automaticamente sul tuo dispositivo.</span>
+        </div>
+
+        <div class="result-actions">
+          <button type="button" class="btn btn-primary" id="btn-redownload">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            Scarica di nuovo i risultati (.txt)
+          </button>
+          <button type="button" class="btn btn-ghost" id="btn-restart">
+            Ricomincia nuova sessione
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================
+       MODALE: CONFERMA PASSAGGIO AL TEST
+       ========================================= -->
+  <div class="modal-overlay" id="modal-start-test" role="dialog" aria-modal="true" aria-labelledby="modal-start-title">
+    <div class="modal-box">
+      <div class="modal-icon">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+      </div>
+      <h3 class="modal-title" id="modal-start-title">Vuoi passare al test?</h3>
+      <p class="modal-text">Una volta avviato il test non potrai più tornare a consultare il testo.</p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" id="btn-cancel-test">Torna allo studio</button>
+        <button type="button" class="btn btn-primary" id="btn-confirm-test">Sì, avvia il test</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================
+       MODALE: TEMPO SCADUTO
+       ========================================= -->
+  <div class="modal-overlay" id="modal-time-up" role="dialog" aria-modal="true" aria-labelledby="modal-time-title">
+    <div class="modal-box">
+      <div class="modal-icon" style="background: var(--danger-bg); color: var(--danger);">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+      </div>
+      <h3 class="modal-title" id="modal-time-title">Tempo scaduto!</h3>
+      <p class="modal-text">I 30 minuti di studio sono terminati. Si passa ora automaticamente al test di verifica.</p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-primary" id="btn-time-up-ok">Vai al test &rarr;</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================
+       MODALE: DOMANDE NON RISPOSTE
+       ========================================= -->
+  <div class="modal-overlay" id="modal-unanswered" role="dialog" aria-modal="true" aria-labelledby="modal-unanswered-title">
+    <div class="modal-box">
+      <div class="modal-icon">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+      </div>
+      <h3 class="modal-title" id="modal-unanswered-title">Test incompleto</h3>
+      <p class="modal-text" id="modal-unanswered-text">
+        Non hai ancora risposto a X domande. Vuoi tornare a completarle oppure terminare comunque il test? Le domande non risposte saranno conteggiate come sbagliate.
+      </p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" id="btn-back-to-quiz">Torna alle domande</button>
+        <button type="button" class="btn btn-accent" id="btn-force-finish">Termina comunque</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================
+       LOGICA APPLICATIVA (JAVASCRIPT VANILLA)
+       ========================================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      // Costanti e configurazione
+      const TOTAL_STUDY_SECONDS = 30 * 60; // 1800 secondi
+
+      // Domande ESATTE e soluzioni
+      const QUESTIONS = [
+        {
+          id: 1,
+          text: "Quale caratteristica distingue le cellule staminali dalle cellule già specializzate?",
+          options: {
+            A: "Sono incapaci di dividersi autonomamente.",
+            B: "Possono generare altre cellule staminali oppure cellule di tipo diverso.",
+            C: "Possono trasformarsi esclusivamente in cellule del tessuto da cui provengono.",
+            D: "Sono presenti soltanto durante lo sviluppo embrionale."
+          },
+          correct: "B"
+        },
+        {
+          id: 2,
+          text: "Nell'esempio delle staminali della pelle, a quale funzione sono destinate le cellule specializzate che possono originare?",
+          options: {
+            A: "Alla produzione di collagene per la rigenerazione dei tessuti.",
+            B: "Alla protezione della pelle dalle infezioni batteriche.",
+            C: "Alla produzione di melanina, il pigmento che protegge dai raggi UV.",
+            D: "Alla riparazione dei vasi sanguigni cutanei."
+          },
+          correct: "C"
+        },
+        {
+          id: 3,
+          text: "Perché è difficile comprendere come una cellula staminale decida di dividersi o differenziarsi?",
+          options: {
+            A: "Perché non possiede un patrimonio genetico stabile.",
+            B: "Perché riceve segnali di diversa natura, che interpreta in base alla loro intensità.",
+            C: "Perché può differenziarsi soltanto in presenza di cellule embrionali.",
+            D: "Perché i segnali che riceve sono sempre contraddittori."
+          },
+          correct: "B"
+        },
+        {
+          id: 4,
+          text: "Qual è la differenza tra cellule staminali totipotenti e pluripotenti secondo il testo?",
+          options: {
+            A: "Le totipotenti generano qualsiasi tipo di cellula matura o tessuto, mentre le pluripotenti possono produrre molti tipi di cellule, ma non le cellule staminali embrionali.",
+            B: "Le totipotenti generano soltanto tessuti embrionali, mentre le pluripotenti generano qualsiasi tessuto adulto.",
+            C: "Le totipotenti producono un solo tipo cellulare, mentre le pluripotenti ne producono due o tre.",
+            D: "Le totipotenti sono adulte, mentre le pluripotenti sono presenti nel sangue cordonale."
+          },
+          correct: "A"
+        },
+        {
+          id: 5,
+          text: "Cosa accade alle cellule staminali embrionali con il susseguirsi delle duplicazioni?",
+          options: {
+            A: "Diventano tutte cellule staminali adulte multipotenti.",
+            B: "Acquisiscono una capacità di differenziazione sempre maggiore.",
+            C: "Perdono progressivamente la capacità di differenziarsi.",
+            D: "Si trasformano necessariamente in cellule del sistema nervoso."
+          },
+          correct: "C"
+        },
+        {
+          id: 6,
+          text: "Quale associazione tra potenzialità delle cellule staminali adulte e capacità di differenziazione è corretta?",
+          options: {
+            A: "Multipotenti: un solo tipo cellulare; unipotenti: diversi tessuti specifici.",
+            B: "Multipotenti: cellule mature di specifici tessuti; unipotenti: un solo tipo di cellule.",
+            C: "Multipotenti: qualsiasi tipo di tessuto; unipotenti: soltanto cellule embrionali.",
+            D: "Multipotenti e unipotenti: entrambe possono generare qualsiasi tipo cellulare."
+          },
+          correct: "B"
+        },
+        {
+          id: 7,
+          text: "Quale delle seguenti combinazioni indica correttamente le possibili fonti di prelievo delle cellule staminali embrionali e adulte?",
+          options: {
+            A: "Embrionali: midollo osseo e placenta; adulte: embrioni in sovrannumero e cellule uovo fecondate in vitro.",
+            B: "Embrionali: cellule uovo fecondate in vitro ed embrioni in sovrannumero; adulte: sangue del cordone ombelicale, placenta e midollo osseo.",
+            C: "Embrionali: sangue cordonale e midollo osseo; adulte: esclusivamente placenta.",
+            D: "Embrionali: placenta e sangue materno; adulte: cellule uovo fecondate in vitro."
+          },
+          correct: "B"
+        },
+        {
+          id: 8,
+          text: "In quale modo le cellule staminali potrebbero contribuire al recupero dopo un infarto, secondo il testo?",
+          options: {
+            A: "Eliminando le cicatrici già formate attraverso la produzione di anticorpi.",
+            B: "Sostituendo il sangue danneggiato con nuove cellule circolanti.",
+            C: "Rinnovando le cellule del muscolo cardiaco per riparare il tessuto danneggiato e migliorare la contrazione.",
+            D: "Bloccando definitivamente l'attività elettrica delle cellule cardiache danneggiate."
+          },
+          correct: "C"
+        },
+        {
+          id: 9,
+          text: "Quali due condizioni devono essere evitate nelle cellule staminali utilizzate nelle terapie sperimentali per ridurre il rischio di sviluppare tumori?",
+          options: {
+            A: "Una bassa capacità di replicazione e una differenziazione troppo rapida.",
+            B: "Segni di invecchiamento cromosomico e danni genetici.",
+            C: "La presenza di cellule mature e la provenienza dal midollo osseo.",
+            D: "L'incapacità di ricevere segnali e la produzione di melanina."
+          },
+          correct: "B"
+        },
+        {
+          id: 10,
+          text: "Perché le cellule del sangue cordonale sono considerate una potenziale fonte ideale di cellule staminali e quali patologie potrebbero contribuire a curare?",
+          options: {
+            A: "Perché non possono differenziarsi e sono impiegabili soltanto per le malattie del sangue.",
+            B: "Perché soddisfano potenzialmente le condizioni richieste per la replicazione e la sicurezza, e potrebbero essere utilizzate per danni cerebrali, malattie autoimmuni, lesioni del midollo spinale e patologie cardiache o vascolari.",
+            C: "Perché sono tutte totipotenti e possono curare esclusivamente le patologie congenite.",
+            D: "Perché non presentano alcuna necessità di selezione e possono essere utilizzate per qualsiasi malattia senza rischi."
+          },
+          correct: "B"
+        }
+      ];
+
+      // Stato dell'applicazione
+      const state = {
+        currentPage: 1, // 1, 2, 3, 4, 'result'
+        nome: '',
+        cognome: '',
+        remainingSeconds: TOTAL_STUDY_SECONDS,
+        timerInterval: null,
+        studyLocked: false,
+        studyUsedSeconds: 0,
+        answers: {},
+        fontSizeRem: 1.05,
+        lastReportContent: '',
+        lastReportFilename: ''
+      };
+
+      // Riferimenti DOM
+      const pages = {
+        1: document.getElementById('page-1'),
+        2: document.getElementById('page-2'),
+        3: document.getElementById('page-3'),
+        4: document.getElementById('page-4'),
+        result: document.getElementById('page-result')
+      };
+
+      const studentForm = document.getElementById('student-form');
+      const inputNome = document.getElementById('input-nome');
+      const inputCognome = document.getElementById('input-cognome');
+      const errorNome = document.getElementById('error-nome');
+      const errorCognome = document.getElementById('error-cognome');
+
+      const studyStudentName = document.getElementById('study-student-name');
+      const quizStudentName = document.getElementById('quiz-student-name');
+      const timerDisplay = document.getElementById('timer-display');
+      const timerHint = document.getElementById('timer-hint');
+      const timerProgressFill = document.getElementById('timer-progress-fill');
+      const articleContent = document.getElementById('article-content');
+
+      const questionsContainer = document.getElementById('questions-container');
+      const quizProgressFill = document.getElementById('quiz-progress-fill');
+      const quizCounter = document.getElementById('quiz-counter');
+
+      // Modali
+      const modalStartTest = document.getElementById('modal-start-test');
+      const modalTimeUp = document.getElementById('modal-time-up');
+      const modalUnanswered = document.getElementById('modal-unanswered');
+      const modalUnansweredText = document.getElementById('modal-unanswered-text');
+
+      // Protezione accidentale uscita pagina durante studio o test
+      window.addEventListener('beforeunload', function (e) {
+        if (state.currentPage === 3 || state.currentPage === 4) {
+          e.preventDefault();
+          e.returnValue = '';
+        }
+      });
+
+      // Aggiorna la barra di avanzamento superiore
+      function updateStepper(activeStep) {
+        const numericStep = activeStep === 'result' ? 5 : activeStep;
+        for (let i = 1; i <= 4; i++) {
+          const item = document.getElementById('step-indicator-' + i);
+          const circle = document.getElementById('step-circle-' + i);
+          item.classList.remove('active', 'completed');
+
+          if (i < numericStep) {
+            item.classList.add('completed');
+            circle.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>';
+          } else if (i === numericStep) {
+            item.classList.add('active');
+            circle.textContent = String(i);
+          } else {
+            circle.textContent = String(i);
+          }
+        }
+      }
+
+      // Cambio pagina
+      function goToPage(target) {
+        // Impedisce di tornare indietro alla pagina 3 una volta bloccata
+        if (target === 3 && state.studyLocked) return;
+
+        Object.values(pages).forEach(function (el) {
+          el.classList.remove('active');
+        });
+
+        pages[target].classList.add('active');
+        state.currentPage = target;
+        updateStepper(target);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      // Formattazione secondi in MM:SS
+      function formatMMSS(totalSeconds) {
+        const s = Math.max(0, totalSeconds);
+        const mins = Math.floor(s / 60);
+        const secs = s % 60;
+        return String(mins).padStart(2, '0') + ':' + String(secs).padStart(2, '0');
+      }
+
+      // Formattazione durata per il file di report
+      function formatDurationReadable(totalSeconds) {
+        const s = Math.max(0, totalSeconds);
+        const mins = Math.floor(s / 60);
+        const secs = s % 60;
+        return mins + ' min e ' + secs + ' sec';
+      }
+
+      // Avvio Timer 30 minuti
+      function startStudyTimer() {
+        stopStudyTimer();
+        state.remainingSeconds = TOTAL_STUDY_SECONDS;
+        updateTimerUI();
+
+        state.timerInterval = setInterval(function () {
+          state.remainingSeconds -= 1;
+          updateTimerUI();
+
+          if (state.remainingSeconds <= 0) {
+            stopStudyTimer();
+            state.studyUsedSeconds = TOTAL_STUDY_SECONDS;
+            state.studyLocked = true;
+            modalTimeUp.classList.add('open');
+          }
+        }, 1000);
+      }
+
+      function stopStudyTimer() {
+        if (state.timerInterval) {
+          clearInterval(state.timerInterval);
+          state.timerInterval = null;
+        }
+      }
+
+      function updateTimerUI() {
+        const rem = Math.max(0, state.remainingSeconds);
+        const percent = (rem / TOTAL_STUDY_SECONDS) * 100;
+
+        timerDisplay.textContent = formatMMSS(rem);
+        timerProgressFill.style.width = percent + '%';
+
+        timerDisplay.classList.remove('warning', 'danger');
+        timerProgressFill.classList.remove('warning', 'danger');
+        timerHint.classList.remove('warning', 'danger');
+
+        if (rem <= 60) {
+          timerDisplay.classList.add('danger');
+          timerProgressFill.classList.add('danger');
+          timerHint.classList.add('danger');
+          timerHint.textContent = 'Meno di 1 minuto rimanente!';
+        } else if (rem <= 300) {
+          timerDisplay.classList.add('warning');
+          timerProgressFill.classList.add('warning');
+          timerHint.classList.add('warning');
+          timerHint.textContent = 'Meno di 5 minuti al termine dello studio.';
+        } else {
+          timerHint.textContent = 'Al termine dei 30 minuti si passerà automaticamente al test.';
+        }
+      }
+
+      // Transizione sicura al test
+      function proceedToQuiz() {
+        if (!state.studyLocked) {
+          state.studyUsedSeconds = TOTAL_STUDY_SECONDS - Math.max(0, state.remainingSeconds);
+        }
+        stopStudyTimer();
+        state.studyLocked = true;
+        quizStudentName.textContent = state.nome + ' ' + state.cognome;
+        renderQuestions();
+        goToPage(4);
+      }
+
+      // Generazione card delle 10 domande
+      function renderQuestions() {
+        questionsContainer.innerHTML = '';
+
+        QUESTIONS.forEach(function (q) {
+          const card = document.createElement('div');
+          card.className = 'question-card';
+          card.id = 'question-card-' + q.id;
+          if (state.answers[q.id]) {
+            card.classList.add('answered');
+          }
+
+          const optionsHtml = ['A', 'B', 'C', 'D'].map(function (letter) {
+            const isSelected = state.answers[q.id] === letter;
+            return (
+              '<label class="option-label' + (isSelected ? ' selected' : '') + '">' +
+                '<input type="radio" name="q_' + q.id + '" value="' + letter + '"' + (isSelected ? ' checked' : '') + '>' +
+                '<span class="option-letter">' + letter + '</span>' +
+                '<span class="option-text">' + q.options[letter] + '</span>' +
+              '</label>'
+            );
+          }).join('');
+
+          card.innerHTML =
+            '<div class="question-header">' +
+              '<div class="q-badge">' + q.id + '</div>' +
+              '<div class="q-text">' + q.text + '</div>' +
+            '</div>' +
+            '<div class="options-grid">' + optionsHtml + '</div>';
+
+          const inputs = card.querySelectorAll('input[type="radio"]');
+          inputs.forEach(function (input) {
+            input.addEventListener('change', function () {
+              state.answers[q.id] = input.value;
+              card.classList.add('answered');
+
+              const labels = card.querySelectorAll('.option-label');
+              labels.forEach(function (lbl) { lbl.classList.remove('selected'); });
+              input.closest('.option-label').classList.add('selected');
+
+              updateQuizProgress();
+            });
+          });
+
+          questionsContainer.appendChild(card);
+        });
+
+        updateQuizProgress();
+      }
+
+      function updateQuizProgress() {
+        const answeredCount = Object.keys(state.answers).length;
+        quizCounter.textContent = 'Domande risposte: ' + answeredCount + ' / ' + QUESTIONS.length;
+        quizProgressFill.style.width = ((answeredCount / QUESTIONS.length) * 100) + '%';
+      }
+
+      // Sanitizzazione nome file
+      function sanitizeFilePart(str) {
+        return str
+          .trim()
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .replace(/[^a-zA-Z0-9]+/g, '_')
+          .replace(/^_+|_+$/g, '') || 'Studente';
+      }
+
+      // Download file di testo UTF-8
+      function triggerTxtDownload(filename, content) {
+        const blob = new Blob(['\uFEFF' + content], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = filename;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      }
+
+      // Calcolo punteggio, generazione file e schermata finale
+      function finalizeQuiz() {
+        let correctCount = 0;
+        let wrongCount = 0;
+        let unansweredCount = 0;
+
+        QUESTIONS.forEach(function (q) {
+          const ans = state.answers[q.id];
+          if (!ans) {
+            unansweredCount += 1;
+            wrongCount += 1;
+          } else if (ans === q.correct) {
+            correctCount += 1;
+          } else {
+            wrongCount += 1;
+          }
+        });
+
+        const now = new Date();
+        const dateFormatted = now.toLocaleString('it-IT', {
+          day: '2-digit',
+          month: '2-digit',
+          year: 'numeric',
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit'
+        });
+
+        const wrongLine = unansweredCount > 0
+          ? 'Numero di domande sbagliate: ' + wrongCount + ' (di cui ' + unansweredCount + ' non risposte)'
+          : 'Numero di domande sbagliate: ' + wrongCount;
+
+        const reportLines = [
+          'Risultati test - Le cellule staminali possono salvarci la vita',
+          '==============================================================',
+          'Nome: ' + state.nome,
+          'Cognome: ' + state.cognome,
+          'Data e ora completamento: ' + dateFormatted,
+          'Tempo di studio utilizzato: ' + formatDurationReadable(state.studyUsedSeconds),
+          '',
+          'Numero di domande corrette: ' + correctCount,
+          wrongLine,
+          'Totale domande: ' + QUESTIONS.length
+        ];
+
+        const reportContent = reportLines.join('\n');
+        const safeNome = sanitizeFilePart(state.nome);
+        const safeCognome = sanitizeFilePart(state.cognome);
+        const filename = 'risultati_' + safeNome + '_' + safeCognome + '.txt';
+
+        state.lastReportContent = reportContent;
+        state.lastReportFilename = filename;
+
+        // Popola schermata finale
+        document.getElementById('result-student-name').textContent = state.nome + ' ' + state.cognome;
+        document.getElementById('result-correct').textContent = String(correctCount);
+        document.getElementById('result-wrong').textContent = String(wrongCount);
+        document.getElementById('result-unanswered-note').textContent = unansweredCount > 0
+          ? 'di cui ' + unansweredCount + ' non ' + (unansweredCount === 1 ? 'risposta' : 'risposte')
+          : 'su 10 totali';
+        document.getElementById('result-filename').textContent = filename;
+
+        // Download automatico
+        triggerTxtDownload(filename, reportContent);
+
+        goToPage('result');
+      }
+
+      // =========================================
+      // EVENT LISTENERS
+      // =========================================
+
+      // Pagina 1 -> Pagina 2
+      document.getElementById('btn-to-page-2').addEventListener('click', function () {
+        goToPage(2);
+        inputNome.focus();
+      });
+
+      // Validazione live input form
+      inputNome.addEventListener('input', function () {
+        if (inputNome.value.trim() !== '') {
+          inputNome.classList.remove('invalid');
+          errorNome.classList.remove('visible');
+        }
+      });
+
+      inputCognome.addEventListener('input', function () {
+        if (inputCognome.value.trim() !== '') {
+          inputCognome.classList.remove('invalid');
+          errorCognome.classList.remove('visible');
+        }
+      });
+
+      // Pagina 2 -> Pagina 3
+      studentForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const nomeVal = inputNome.value.trim();
+        const cognomeVal = inputCognome.value.trim();
+        let valid = true;
+
+        if (!nomeVal) {
+          inputNome.classList.add('invalid');
+          errorNome.classList.add('visible');
+          valid = false;
+        } else {
+          inputNome.classList.remove('invalid');
+          errorNome.classList.remove('visible');
+        }
+
+        if (!cognomeVal) {
+          inputCognome.classList.add('invalid');
+          errorCognome.classList.add('visible');
+          valid = false;
+        } else {
+          inputCognome.classList.remove('invalid');
+          errorCognome.classList.remove('visible');
+        }
+
+        if (!valid) return;
+
+        state.nome = nomeVal;
+        state.cognome = cognomeVal;
+        studyStudentName.textContent = state.nome + ' ' + state.cognome;
+
+        goToPage(3);
+        startStudyTimer();
+      });
+
+      // Controlli dimensione carattere testo di studio
+      document.getElementById('btn-font-dec').addEventListener('click', function () {
+        state.fontSizeRem = Math.max(0.88, Number((state.fontSizeRem - 0.08).toFixed(2)));
+        articleContent.style.setProperty('--study-font-size', state.fontSizeRem + 'rem');
+      });
+
+      document.getElementById('btn-font-inc').addEventListener('click', function () {
+        state.fontSizeRem = Math.min(1.4, Number((state.fontSizeRem + 0.08).toFixed(2)));
+        articleContent.style.setProperty('--study-font-size', state.fontSizeRem + 'rem');
+      });
+
+      // Pagina 3: richiesta passaggio al test
+      document.getElementById('btn-request-test').addEventListener('click', function () {
+        modalStartTest.classList.add('open');
+      });
+
+      document.getElementById('btn-cancel-test').addEventListener('click', function () {
+        modalStartTest.classList.remove('open');
+      });
+
+      document.getElementById('btn-confirm-test').addEventListener('click', function () {
+        modalStartTest.classList.remove('open');
+        proceedToQuiz();
+      });
+
+      // Modale tempo scaduto
+      document.getElementById('btn-time-up-ok').addEventListener('click', function () {
+        modalTimeUp.classList.remove('open');
+        proceedToQuiz();
+      });
+
+      // Pagina 4: termina test
+      document.getElementById('btn-finish-quiz').addEventListener('click', function () {
+        const unanswered = QUESTIONS.length - Object.keys(state.answers).length;
+        if (unanswered > 0) {
+          const word = unanswered === 1 ? '1 domanda' : unanswered + ' domande';
+          modalUnansweredText.textContent =
+            'Non hai ancora risposto a ' + word + '. Vuoi tornare a completarle oppure terminare comunque il test? Le domande non risposte saranno conteggiate come sbagliate.';
+          modalUnanswered.classList.add('open');
+        } else {
+          finalizeQuiz();
+        }
+      });
+
+      document.getElementById('btn-back-to-quiz').addEventListener('click', function () {
+        modalUnanswered.classList.remove('open');
+      });
+
+      document.getElementById('btn-force-finish').addEventListener('click', function () {
+        modalUnanswered.classList.remove('open');
+        finalizeQuiz();
+      });
+
+      // Schermata finale: scarica di nuovo
+      document.getElementById('btn-redownload').addEventListener('click', function () {
+        if (state.lastReportContent && state.lastReportFilename) {
+          triggerTxtDownload(state.lastReportFilename, state.lastReportContent);
+        }
+      });
+
+      // Schermata finale: ricomincia nuova sessione
+      document.getElementById('btn-restart').addEventListener('click', function () {
+        stopStudyTimer();
+        state.nome = '';
+        state.cognome = '';
+        state.remainingSeconds = TOTAL_STUDY_SECONDS;
+        state.studyLocked = false;
+        state.studyUsedSeconds = 0;
+        state.answers = {};
+        state.lastReportContent = '';
+        state.lastReportFilename = '';
+
+        inputNome.value = '';
+        inputCognome.value = '';
+        inputNome.classList.remove('invalid');
+        inputCognome.classList.remove('invalid');
+        errorNome.classList.remove('visible');
+        errorCognome.classList.remove('visible');
+
+        goToPage(1);
+      });
+    })();
+  </script>
+</body>
+</html>
